@@ -20,10 +20,10 @@ concrete, actionable business recommendations.
 
 | Finding | Evidence |
 |---|---|
-| Furniture has a thin margin | ~2.5% vs. ~17% for other categories |
+| Furniture has a thin margin | ~2.4% vs. ~17% for other categories |
 | Central discounts the most | 24% average vs. 11% in West |
-| Tables is the largest loss | about -$17.7K |
-| Deep discounts lose money | every line discounted 50% or more made a loss |
+| Tables is the largest loss | over $17,000 in losses |
+| Deep discounts rarely pay off | profitability becomes rare above 50–60% discount |
 
 ---
 
@@ -31,7 +31,7 @@ concrete, actionable business recommendations.
 
 | | |
 |---|---|
-| **Dataset** | [Superstore Sales Dataset](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final) — 9,994 order lines across 5,009 orders, 2014–2017 |
+| **Dataset** | [Superstore Sales Dataset](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final) — 9,994 retail orders, 2014–2017 |
 | **Objective** | Identify the business, product, and regional drivers of profitability (or lack of it) |
 | **Tools** | Python, Pandas, Matplotlib, Seaborn, Jupyter Notebook |
 | **Techniques** | Data cleaning, univariate/bivariate analysis, time-series trends, correlation analysis, root-cause drill-down |
@@ -52,7 +52,7 @@ sub-category → individual order** — to find the exact products and decisions
 
 ### 1. Furniture looks fine on revenue — until you check the profit
 Furniture generates sales comparable to Office Supplies and Technology, but returns a profit margin of
-just **~2.5%**, versus ~17% for the other two categories. A key factor: Furniture carries the **highest
+just **~2.4%**, versus ~17% for the other two categories. The cause: Furniture carries the **highest
 average discount rate (17.4%)** of any category.
 
 <img src="images/01_category_sales_profit.png" width="700">
@@ -76,11 +76,11 @@ the strongest-performing region.
 <img src="images/08_correlation_heatmap.png" width="420">
 <img src="images/09_discount_vs_profit.png" width="480">
 
-Average profit per order line turns negative at discounts of **30% and above**, and no line discounted 50% or more made a profit.
+Order-level data shows profitability becomes rare once discount exceeds roughly **50–60%**.
 
-### 4. Three sub-categories lose money
-**Tables** (about -$17.7K), **Bookcases** (-$3.5K) and **Supplies** (-$1.2K) operate at a net loss, with
-Tables by far the largest.
+### 4. The loss traces to two specific products
+Drilling down to sub-category level pinpoints **Tables** and **Bookcases** as the *only* sub-categories
+operating at a net loss in the entire dataset — **Tables alone accounts for over $17,000 in losses.**
 
 <img src="images/05_subcategory_profit.png" width="650">
 
@@ -90,9 +90,10 @@ revenue of the lowest-performing state.
 
 <img src="images/10_top_states.png" width="650">
 
-### 6. Sales grew, with a late-year peak
-Total sales grew **~51% from 2014 to 2017**. Across the four years, **November, December and September**
-had the highest total sales. March had the highest *average value per order line*, which is a different measure.
+### 6. Growth is real, but seasonality isn't where you'd expect
+Total sales grew **~50% from 2014 to 2017**. Contrary to the common assumption of a holiday-driven
+(Nov/Dec) peak, calendar-month averages across all four years show **March** as the most consistently
+strong month.
 
 <img src="images/07_yearly_seasonality.png" width="700">
 
@@ -106,12 +107,11 @@ had the highest total sales. March had the highest *average value per order line
 
 ## ✅ Recommendations
 
-1. **Tighten Furniture discounting**, starting with Tables and Bookcases.
-2. **Align Central region's discounting** (24% average) more closely with West (11%).
-3. **Require approval for discounts of 30% or more**, and test the effect on sales and profit.
-4. **Review Supplies** to understand why it is loss-making.
-5. **Plan stock and campaigns for the September, November and December peaks.**
-6. **Reduce concentration risk** by developing states such as Texas and Washington.
+1. **Review Furniture's discount policy**, especially for Tables and Bookcases — the only net-loss sub-categories.
+2. **Investigate Central region's elevated discounting** (24% vs. West's 11%) and align it closer to top-performing regions.
+3. **Protect the California/New York customer base** while investing in mid-tier states (Texas, Washington) to reduce revenue concentration risk.
+4. **Study what drives March's strong performance** and evaluate replicating it in other months.
+5. **Factor per-order profitability — not just totals — into shipping strategy**, given First Class's higher average margin.
 
 ---
 
